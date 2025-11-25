@@ -63,46 +63,70 @@
       <span id="stat-average" class="stat-value">–</span>
     </div>
     <div class="stat">
-      <span class="stat-label">Streak (days with entries)</span>
+      <span class="stat-label">Longest streak</span>
       <span id="stat-streak" class="stat-value">0</span>
     </div>
-  </div>
-  <button id="clear-all-btn" class="btn-secondary small-danger">
-    Clear all entries
-  </button>
-</section>
-
-<section class="card">
-  <h2>Previous entries</h2>
-
-  <div class="entry-filters">
-    <label>
-      Mood
-      <select id="filter-mood">
-        <option value="all">All</option>
-        <option value="5">5 (very strong)</option>
-        <option value="4">4</option>
-        <option value="3">3</option>
-        <option value="2">2</option>
-        <option value="1">1 (very low)</option>
-      </select>
-    </label>
-
-    <label class="search-label">
-      Search notes
-      <input
-        type="text"
-        id="search-input"
-        placeholder="Type to filter by text..."
-      />
-    </label>
+    <div class="stat">
+      <span class="stat-label">Current streak</span>
+      <span id="stat-current-streak" class="stat-value">0</span>
+    </div>
   </div>
 
-  <p class="entries-hint" id="entries-hint">
-    No entries yet. Start by adding how you feel today.
+  <p id="streak-badge" class="streak-badge">
+    No streak yet – starting with one small entry is still progress.
   </p>
-  <ul id="entries-list" class="entries-list"></ul>
+
+  <div class="overview-actions">
+    <button id="clear-all-btn" class="btn-secondary small-danger">
+      Clear all entries
+    </button>
+    <button id="export-pdf-btn" class="btn-secondary">
+      Export as PDF
+    </button>
+  </div>
+
+  <div class="mood-graph">
+    <div class="mood-graph-header">
+      <span class="mood-graph-title">Mood over recent days</span>
+      <span class="mood-graph-caption">Average mood for up to the last 7 days</span>
+    </div>
+    <div id="mood-graph-bars" class="mood-graph-bars"></div>
+  </div>
 </section>
+
+
+      <section class="card">
+        <h2>Previous entries</h2>
+
+        <div class="entry-filters">
+          <label>
+            Mood
+            <select id="filter-mood">
+              <option value="all">All</option>
+              <option value="5">5 (very strong)</option>
+              <option value="4">4</option>
+              <option value="3">3</option>
+              <option value="2">2</option>
+              <option value="1">1 (very low)</option>
+            </select>
+          </label>
+
+          <label class="search-label">
+            Search notes
+            <input
+              type="text"
+              id="search-input"
+              placeholder="Type to filter by text..."
+            />
+          </label>
+        </div>
+
+        <p class="entries-hint" id="entries-hint">
+          No entries yet. Start by adding how you feel today.
+        </p>
+        <ul id="entries-list" class="entries-list"></ul>
+      </section>
+    </section>
   </main>
 
   <footer class="footer">
