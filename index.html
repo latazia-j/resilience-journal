@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Resilience Journal</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <h1>Resilience Journal</h1>
+    <p class="subtitle">
+      Log how you feel, note what you handled well, and track your mental strength over time.
+    </p>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: NEW ENTRY + PROMPT -->
+    <section class="column">
+      <section class="card">
+        <h2>Daily prompt</h2>
+        <p id="prompt-text" class="prompt-text">
+          Click the button to get a gentle reflection prompt.
+        </p>
+        <button id="new-prompt-btn" class="btn-primary">Get prompt</button>
+      </section>
+
+      <section class="card">
+        <h2>New entry</h2>
+        <form id="entry-form" class="entry-form">
+          <label>
+            Date
+            <input type="date" id="date-input" required />
+          </label>
+
+          <label>
+            Mood (1 = very low, 5 = very strong)
+            <input type="number" id="mood-input" min="1" max="5" required />
+          </label>
+
+          <label>
+            One thing I handled well today
+            <textarea id="note-input" rows="3" required></textarea>
+          </label>
+
+          <button type="submit" class="btn-primary full-width">Save entry</button>
+          <p id="form-message" class="form-message" aria-live="polite"></p>
+        </form>
+      </section>
+    </section>
+
+    <!-- RIGHT: STATS + ENTRIES -->
+    <section class="column">
+<section class="card">
+  <h2>Overview</h2>
+  <div class="stats">
+    <div class="stat">
+      <span class="stat-label">Entries</span>
+      <span id="stat-count" class="stat-value">0</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Average mood</span>
+      <span id="stat-average" class="stat-value">–</span>
+    </div>
+    <div class="stat">
+      <span class="stat-label">Streak (days with entries)</span>
+      <span id="stat-streak" class="stat-value">0</span>
+    </div>
+  </div>
+  <button id="clear-all-btn" class="btn-secondary small-danger">
+    Clear all entries
+  </button>
+</section>
+
+<section class="card">
+  <h2>Previous entries</h2>
+
+  <div class="entry-filters">
+    <label>
+      Mood
+      <select id="filter-mood">
+        <option value="all">All</option>
+        <option value="5">5 (very strong)</option>
+        <option value="4">4</option>
+        <option value="3">3</option>
+        <option value="2">2</option>
+        <option value="1">1 (very low)</option>
+      </select>
+    </label>
+
+    <label class="search-label">
+      Search notes
+      <input
+        type="text"
+        id="search-input"
+        placeholder="Type to filter by text..."
+      />
+    </label>
+  </div>
+
+  <p class="entries-hint" id="entries-hint">
+    No entries yet. Start by adding how you feel today.
+  </p>
+  <ul id="entries-list" class="entries-list"></ul>
+</section>
+  </main>
+
+  <footer class="footer">
+    <p>Resilience Journal · Stored locally in your browser only.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
